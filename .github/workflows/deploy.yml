@@ -14,6 +14,9 @@ concurrency:
 
 jobs:
   deploy:
+    defaults:
+      run:
+        working-directory: site
     runs-on: ubuntu-latest
     timeout-minutes: 25
     # Job-level env so the deploy step's `if` can see it (a step's own env is not visible to its `if`).
@@ -23,10 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: site/package.json
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint
