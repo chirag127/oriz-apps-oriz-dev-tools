@@ -2,7 +2,14 @@
 
 Free, privacy-first developer utilities running locally in your browser at `https://oriz.in/dev-tools/`.
 
-## Tools (16)
+## Where this repo lives
+
+This repo (`chirag127/oriz-dev-tools`) is a Git submodule of the
+[`oriz-apps`](https://github.com/chirag127/oriz-apps) umbrella at `apps/oriz-dev-tools/`.
+The umbrella only records which commit is current. Build, test and deploy run inside this repo.
+The `@chirag127/*` kit packages are vendored as tarballs in `vendor/`, so the build needs no sibling checkout.
+
+## Tools (15)
 
 - **JSON & Data**: JSON Studio (format, validate, `jsonrepair`, key sort, flatten, JSON Schema draft 2020-12 inference, JSON/CSV), JSON to TypeScript, Format/cURL/Base/Unit/Color Converter, Text & JSON Diff, Stock Value Score Ranker (multi-factor z-score, ported from oriz-screen-watch).
 - **Encoding & Security**: JWT Decoder & HS256/384/512 Verifier, Hash & HMAC Generator (text + local files via WebCrypto), Base64 / Base64URL / Hex Codec, URL & HTML Encoder + Query Parser, UUID v4 / CSPRNG Password / Secret Bytes Generator.
