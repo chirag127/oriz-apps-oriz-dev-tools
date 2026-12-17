@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz Dev Tools knowledge
 description: Architecture, commands and decisions for the oriz-dev-tools static Next.js app mounted at /dev-tools/.
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz Dev Tools knowledge

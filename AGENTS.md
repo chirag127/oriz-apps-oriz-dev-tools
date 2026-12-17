@@ -8,7 +8,7 @@ Browser-only developer tools app for `oriz.in/dev-tools/` (Next.js 16 static exp
   `C:/ws/repos/own/public/oriz-apps/apps/oriz-dev-tools`).
 - Commit and push here first, then bump the pointer in `oriz-apps`.
 - No relative paths reach outside this repo. Kit packages come from `vendor/*.tgz`. To refresh them,
-  copy new tarballs from `C:/ws/repos/own/public/oriz-kit/.tarballs` (that is `../../../oriz-kit/.tarballs` from here).
+  copy new tarballs from `C:/ws/repos/own/public/oriz-kit/.tarballs` (that is `../../../oriz-misc/subs/oriz-kit/.tarballs` from here).
 
 ## Rules
 

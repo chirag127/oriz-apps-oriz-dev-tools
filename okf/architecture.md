@@ -14,7 +14,7 @@ generated:
 - Since 2026-12-11 this repo is a submodule of the `oriz-apps` umbrella at `apps/oriz-dev-tools/`
   (it was at `repos/own/public/oriz-dev-tools` before).
 - The build has no paths outside the repo. Kit packages are vendored in `vendor/*.tgz`; new
-  tarballs come from `C:/ws/repos/own/public/oriz-kit/.tarballs` (`../../../oriz-kit/.tarballs` from the repo root).
+  tarballs come from `C:/ws/repos/own/public/oriz-kit/.tarballs` (`../../../oriz-misc/subs/oriz-kit/.tarballs` from the repo root).
 
 ## Routes and basePath
 
