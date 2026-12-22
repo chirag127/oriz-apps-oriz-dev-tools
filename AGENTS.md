@@ -1,14 +1,30 @@
 # AGENTS.md (`oriz-dev-tools`)
 
-Browser-only developer tools app for `oriz.in/dev-tools/` (Next.js 16 static export on Cloudflare Workers static assets).
+## Commands
 
-## Location
+Run in `site`; commands come from `site/package.json`.
 
-- Submodule of the `oriz-apps` umbrella at `apps/oriz-dev-tools/` (workspace path
-  `C:/ws/repos/own/public/oriz-apps/apps/oriz-dev-tools`).
-- Commit and push here first, then bump the pointer in `oriz-apps`.
-- No relative paths reach outside this repo. Kit packages come from `vendor/*.tgz`. To refresh them,
-  copy new tarballs from `C:/ws/repos/own/public/oriz-kit/.tarballs` (that is `../../../oriz-misc/subs/oriz-kit/.tarballs` from here).
+- Install: `pnpm install`.
+- dev: `pnpm run dev`.
+- build: `pnpm run build`.
+- typecheck: `pnpm run typecheck`.
+- check: `pnpm run check`.
+- lint: `pnpm run lint`.
+- test: `pnpm run test`.
+- check:budget: `pnpm run check:budget`.
+- preview: `pnpm run preview`.
+
+## Ownership
+
+- This scope is `subs/oriz-apps/subs/oriz-apps-oriz-dev-tools` inside the ORIZ family.
+- Repository knowledge: [okf/index.md](./okf/index.md).
+- Family instructions: [oriz-site AGENTS.md](../../../../AGENTS.md).
+- Workspace standards: [C:/ws/AGENTS.md](../../../../../../../../AGENTS.md).
+- Parent instructions: [AGENTS.md](../../AGENTS.md).
+- Parent bundle: [okf/index.md](../../okf/index.md).
+- Parent instructions: [AGENTS.md](../../AGENTS.md).
+- Put implementation details and review lessons in the owning repository bundle. Work in the child first, then update parent Git pointers bottom-up.
+- This checkout still uses Next.js according to its manifest. That is a retained implementation, not the family's current Astro direction.
 
 ## Rules
 
@@ -18,3 +34,4 @@ Browser-only developer tools app for `oriz.in/dev-tools/` (Next.js 16 static exp
 - Assets-only Worker: never add a `main` script or `run_worker_first`.
 - Run `pnpm check`, `pnpm build`, `pnpm check:budget` and `pnpm test:e2e` before pushing.
 - See `okf/index.md` for architecture, commands and decisions.
+- Keep credentials out of tracked files. Preserve existing child work. Do not create CLAUDE.md or log.md.

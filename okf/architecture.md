@@ -1,10 +1,9 @@
 ---
 type: Architecture
-description: How oriz-dev-tools builds and serves 16 browser-only developer utilities at /dev-tools/.
+title: "Architecture"
+description: "How oriz-dev-tools builds and serves 16 browser-only developer utilities at /dev-tools/."
 tags: [architecture, nextjs, cloudflare, dev-tools]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Architecture

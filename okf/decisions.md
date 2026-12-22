@@ -1,10 +1,9 @@
 ---
-type: Decision
-description: Key library, AI and hosting decisions for oriz-dev-tools.
+type: Policy
+title: "Decisions"
+description: "Key library, AI and hosting decisions for oriz-dev-tools."
 tags: [decisions, ai, ui]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Decisions
