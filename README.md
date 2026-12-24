@@ -36,4 +36,4 @@ pnpm deploy         # wrangler deploy (static assets only)
 
 ## License
 
-AGPL-3.0-or-later
+MIT

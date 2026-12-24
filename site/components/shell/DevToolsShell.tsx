@@ -28,7 +28,7 @@ export function DevToolsShell({ nav, footer, brandIcon, children }: DevToolsShel
         footer={footer}
         search={{
           bundlePath: `${BASE_PATH}/pagefind/`,
-          placeholder: 'Search dev tools...',
+          placeholder: 'Search dev tools…',
           onNavigate: (url) => {
             if (url.startsWith('http://') || url.startsWith('https://')) {
               window.location.assign(url);
@@ -38,7 +38,7 @@ export function DevToolsShell({ nav, footer, brandIcon, children }: DevToolsShel
             }
           },
         }}
-        mainClassName="block"
+        mainClassName="block min-w-0"
       >
         {children}
       </KitShell>

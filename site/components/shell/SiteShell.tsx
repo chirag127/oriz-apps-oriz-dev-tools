@@ -21,7 +21,7 @@ const NAV: SiteNav = {
 
 const BRAND_ICON = (
   <span
-    className="grid size-7 place-items-center rounded-md bg-primary font-mono text-xs font-bold text-primary-foreground"
+    className="grid size-7 shrink-0 place-items-center rounded-md bg-primary font-mono text-xs font-bold text-primary-foreground"
     aria-hidden="true"
   >
     {'</>'}
@@ -54,11 +54,11 @@ export function SiteShell({ children }: { readonly children: ReactNode }) {
               { title: 'Privacy policy', href: '/privacy/' },
               { title: 'AI & account settings', href: 'https://oriz.in/settings/' },
               { title: 'Oriz home', href: 'https://oriz.in/' },
-              { title: 'Source code (AGPL-3.0-or-later)', href: 'https://github.com/chirag127/oriz-dev-tools' },
+              { title: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-dev-tools' },
             ],
           },
         ],
-        bottom: `© ${year} Oriz by Chirag Singhal. Open-source AGPL-3.0-or-later utilities running 100% in your browser.`,
+        bottom: `© ${year} Oriz by Chirag Singhal. Open-source MIT utilities running 100% in your browser.`,
       }}
     >
       {children}

@@ -10,7 +10,6 @@ import {
   HASH_ALGOS,
   type HashAlgo,
   hashBytes,
-  hashText,
   hmacSign,
   textToBytes,
 } from '@/lib/tools/crypto';
@@ -19,59 +18,73 @@ export default function HashTool() {
   const [text, setText] = useState('Hello, Oriz Dev Tools!');
   const [encoding, setEncoding] = useState<DigestEncoding>('hex');
   const [digests, setDigests] = useState<Partial<Record<HashAlgo, string>>>({});
+  const [hashStatus, setHashStatus] = useState<'pending' | 'success' | 'error'>('pending');
   const [expected, setExpected] = useState('');
-  const [fileName, setFileName] = useState('');
+  const [file, setFile] = useState<File | null>(null);
 
   // HMAC state
   const [hmacMsg, setHmacMsg] = useState('payload-to-sign');
   const [hmacKey, setHmacKey] = useState('my-secret-key');
   const [hmacAlgo, setHmacAlgo] = useState<HashAlgo>('SHA-256');
   const [hmacOut, setHmacOut] = useState('');
+  const [hmacStatus, setHmacStatus] = useState<'idle' | 'pending' | 'success' | 'error'>('pending');
 
   useEffect(() => {
     let cancelled = false;
-    void Promise.all(HASH_ALGOS.map(async (a) => [a.id, await hashText(text, a.id, encoding)] as const)).then(
-      (pairs) => {
+    setDigests({});
+    setHashStatus('pending');
+    const compute = async () => {
+      try {
+        const bytes = file ? new Uint8Array(await file.arrayBuffer()) : textToBytes(text);
+        if (cancelled) return;
+        const pairs = await Promise.all(
+          HASH_ALGOS.map(async (a) => [a.id, await hashBytes(bytes, a.id, encoding)] as const),
+        );
         if (cancelled) return;
         const next: Partial<Record<HashAlgo, string>> = {};
         for (const [k, v] of pairs) next[k] = v;
         setDigests(next);
+        setHashStatus('success');
+      } catch {
+        if (!cancelled) setHashStatus('error');
+      }
+    };
+    void compute();
+    return () => {
+      cancelled = true;
+    };
+  }, [text, file, encoding]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setHmacOut('');
+    if (!hmacKey) {
+      setHmacStatus('idle');
+      return;
+    }
+    setHmacStatus('pending');
+    void hmacSign(textToBytes(hmacMsg), textToBytes(hmacKey), hmacAlgo, encoding).then(
+      (sig) => {
+        if (cancelled) return;
+        setHmacOut(sig);
+        setHmacStatus('success');
+      },
+      () => {
+        if (!cancelled) setHmacStatus('error');
       },
     );
     return () => {
       cancelled = true;
     };
-  }, [text, encoding]);
-
-  useEffect(() => {
-    let cancelled = false;
-    if (!hmacKey) {
-      setHmacOut('');
-      return;
-    }
-    void hmacSign(textToBytes(hmacMsg), textToBytes(hmacKey), hmacAlgo, encoding).then((sig) => {
-      if (!cancelled) setHmacOut(sig);
-    });
-    return () => {
-      cancelled = true;
-    };
   }, [hmacMsg, hmacKey, hmacAlgo, encoding]);
 
-  const handleFile = async (file: File | undefined) => {
-    if (!file) return;
-    setFileName(`${file.name} (${file.size.toLocaleString()} bytes)`);
-    const buf = new Uint8Array(await file.arrayBuffer());
-    const pairs = await Promise.all(
-      HASH_ALGOS.map(async (a) => [a.id, await hashBytes(buf, a.id, encoding)] as const),
-    );
-    const next: Partial<Record<HashAlgo, string>> = {};
-    for (const [k, v] of pairs) next[k] = v;
-    setDigests(next);
-  };
-
-  const trimmedExpected = expected.trim().toLowerCase();
+  const trimmedExpected = expected.trim();
   const matchedAlgo = trimmedExpected
-    ? HASH_ALGOS.find((a) => digests[a.id]?.toLowerCase() === trimmedExpected)?.id
+    ? HASH_ALGOS.find((a) =>
+        encoding === 'hex'
+          ? digests[a.id]?.toLowerCase() === trimmedExpected.toLowerCase()
+          : digests[a.id] === trimmedExpected,
+      )?.id
     : undefined;
 
   return (
@@ -105,7 +118,7 @@ export default function HashTool() {
               id="hash-text"
               value={text}
               onChange={(e) => {
-                setFileName('');
+                setFile(null);
                 setText(e.target.value);
               }}
               rows={5}
@@ -114,8 +127,19 @@ export default function HashTool() {
           <div className="space-y-3">
             <div className="space-y-1.5">
               <Label htmlFor="hash-file">Or hash a local file (never uploaded)</Label>
-              <Input id="hash-file" type="file" onChange={(e) => void handleFile(e.target.files?.[0])} />
-              {fileName && <p className="text-xs text-muted-foreground">Hashed file: {fileName}</p>}
+              <Input
+                id="hash-file"
+                type="file"
+                onChange={(e) => {
+                  if (e.target.files?.[0]) setFile(e.target.files[0]);
+                  e.target.value = '';
+                }}
+              />
+              {file && (
+                <p className="text-xs text-muted-foreground">
+                  Hashed file: {file.name} ({file.size.toLocaleString()} bytes)
+                </p>
+              )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="hash-verify">Verify expected checksum (optional)</Label>
@@ -126,7 +150,7 @@ export default function HashTool() {
                 placeholder="Paste expected hash to compare..."
                 className="font-mono text-xs"
               />
-              {trimmedExpected && (
+              {trimmedExpected && hashStatus === 'success' && (
                 <Alert variant={matchedAlgo ? 'default' : 'destructive'}>
                   {matchedAlgo ? `Matches ${matchedAlgo} digest.` : 'No digest matches the pasted checksum.'}
                 </Alert>
@@ -135,6 +159,12 @@ export default function HashTool() {
           </div>
         </div>
 
+        {hashStatus === 'pending' && <p role="status">Calculating digests...</p>}
+        {hashStatus === 'error' && (
+          <Alert variant="destructive">
+            Unable to calculate digests. Edit the text or select the file again to retry.
+          </Alert>
+        )}
         <div className="space-y-2">
           {HASH_ALGOS.map((algo) => {
             const val = digests[algo.id] ?? '';
@@ -146,7 +176,7 @@ export default function HashTool() {
                     <Badge variant="outline">{algo.bits}-bit</Badge>
                     <span className="text-xs text-muted-foreground">{algo.note}</span>
                   </div>
-                  <CopyButton value={val} />
+                  <CopyButton value={hashStatus === 'success' ? val : ''} />
                 </div>
                 <p className="mt-1.5 break-all font-mono text-xs">{val || '...'}</p>
               </div>
@@ -188,9 +218,17 @@ export default function HashTool() {
         <div className="rounded-lg border bg-muted/40 p-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">HMAC-{hmacAlgo} signature</span>
-            <CopyButton value={hmacOut} />
+            <CopyButton value={hmacStatus === 'success' ? hmacOut : ''} />
           </div>
-          <p className="mt-1.5 break-all font-mono text-xs">{hmacOut || 'Enter a secret key'}</p>
+          {hmacStatus === 'pending' && <p role="status">Calculating signature...</p>}
+          {hmacStatus === 'error' && (
+            <Alert variant="destructive">
+              Unable to calculate signature. Edit the key, message or algorithm to retry.
+            </Alert>
+          )}
+          <p className="mt-1.5 break-all font-mono text-xs">
+            {hmacStatus === 'idle' ? 'Enter a secret key' : hmacOut}
+          </p>
         </div>
       </TabsContent>
     </Tabs>

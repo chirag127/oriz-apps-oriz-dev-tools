@@ -1,6 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "@chirag127/oriz-design/globals.css";
+@import "@chirag127/oriz-shell/shell.css";
 /* Shell and AI settings components from oriz-kit ship as built JS; let Tailwind scan them. */
 @source "../node_modules/@chirag127/layout/dist";
 @source "../node_modules/@chirag127/ai-settings/dist";
@@ -46,6 +45,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -57,13 +57,9 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.45 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.55 0.22 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -76,6 +72,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -87,13 +84,9 @@
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.72 0 0);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.556 0 0);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.922 0 0);
@@ -110,6 +103,40 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Keep the brand from pushing the shell actions outside narrow viewports. */
+.oriz-shell > div > header > div > a {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.oriz-shell > div > header > div > a > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oriz-shell > div > header > div > div:last-child {
+  flex-shrink: 0;
+}
+
+.oriz-shell :where(h1, h2, h3) {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  scroll-margin-block-start: 1.5rem;
+}
+
+.oriz-shell :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .oriz-shell :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: Highlight;
   }
 }
 
