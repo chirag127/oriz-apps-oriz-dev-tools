@@ -1,6 +1,7 @@
 'use client';
 
-import { SiteShell as KitShell, type SiteFooterProps, type SiteNav } from '@chirag127/layout';
+import type { SiteFooterProps, SiteNav } from '@chirag127/layout';
+import { OrizPageFrame } from '@chirag127/oriz-shell/react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
@@ -13,20 +14,19 @@ interface DevToolsShellProps {
   readonly children: ReactNode;
 }
 
-/** Client wrapper around @chirag127/layout SiteShell using next/link and basePath-aware search navigation. */
+/** Maintained frame with Next links and basePath-aware indexed search. */
 export function DevToolsShell({ nav, footer, brandIcon, children }: DevToolsShellProps) {
   const pathname = usePathname() ?? '/';
   const router = useRouter();
 
   return (
     <div className="oriz-shell">
-      <KitShell
-        brand={{ name: 'Oriz Dev Tools', href: '/', icon: brandIcon }}
-        nav={nav}
+      <OrizPageFrame
+        sidebar={{ label: nav.label, items: [...(nav.items ?? []), ...(nav.bottomItems ?? [])].map(i => ({ label: i.title, href: i.href })), groups: nav.groups?.map(g => ({ label: g.title, collapsible: true, open: g.defaultOpen, items: g.items.map(i => ({ label: i.title, href: i.href })) })) }}
         currentPath={pathname}
         linkComponent={Link}
-        footer={footer}
-        search={{
+        footer={{ name: footer.brandName ?? 'Oriz Dev Tools', blurb: footer.tagline ?? '', columns: footer.columns?.map(c => ({ title: c.title, items: c.items.map(i => ({ label: i.title, href: i.href })) })), bottom: footer.bottom }}
+        header={{ name: 'Oriz Dev Tools', homeHref: '/', brandIcon, search: {
           bundlePath: `${BASE_PATH}/pagefind/`,
           placeholder: 'Search dev tools…',
           onNavigate: (url) => {
@@ -37,11 +37,10 @@ export function DevToolsShell({ nav, footer, brandIcon, children }: DevToolsShel
               router.push(stripped);
             }
           },
-        }}
-        mainClassName="block min-w-0"
+        } }}
       >
         {children}
-      </KitShell>
+      </OrizPageFrame>
     </div>
   );
 }

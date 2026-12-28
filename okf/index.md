@@ -7,6 +7,6 @@ license: "MIT"
 
 # Oriz Dev Tools knowledge
 
-- [Architecture](architecture.md): repo location in the oriz-apps umbrella, tool groups, Next.js static export, basePath, Pagefind and Worker hosting.
-- [Commands](commands.md): install, typecheck, lint, test, build, budget, e2e and deploy commands.
-- [Decisions](decisions.md): deterministic-first tools, optional client-side AI, vendored oriz-kit packages and JS budget.
+* [Architecture](architecture.md) - How oriz-dev-tools builds and serves 16 browser-only developer utilities at /dev-tools/.
+* [Commands](commands.md) - Build, lint, test, budget, preview and deploy commands for oriz-dev-tools.
+* [Decisions](decisions.md) - Key library, AI and hosting decisions for oriz-dev-tools.

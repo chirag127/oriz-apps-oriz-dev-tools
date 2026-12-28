@@ -40,19 +40,19 @@
 }
 
 /* Keep the brand from pushing the shell actions outside narrow viewports. */
-.oriz-shell > div > header > div > a {
+.oriz-shell > header[data-oriz-header] > div > a {
   min-width: 0;
   flex-shrink: 1;
 }
 
-.oriz-shell > div > header > div > a > span:last-child {
+.oriz-shell > header[data-oriz-header] > div > a > span:last-child {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.oriz-shell > div > header > div > div:last-child {
+.oriz-shell > header[data-oriz-header] > div > div:last-child {
   flex-shrink: 0;
 }
 
