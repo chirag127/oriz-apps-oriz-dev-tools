@@ -1,9 +1,12 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { Fragment, useMemo, useState } from 'react';
 import { AiPanel } from '@/components/tools/AiPanel';
-import { Input, Label, Textarea } from '@/components/ui/fields';
-import { Alert, Badge } from '@/components/ui/primitives';
 import { explainRegex, runRegex } from '@/lib/tools/regex';
 
 const FLAGS = ['g', 'i', 'm', 's', 'u'] as const;

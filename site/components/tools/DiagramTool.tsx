@@ -1,11 +1,12 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useEffect, useRef, useState } from 'react';
 import { AiPanel } from '@/components/tools/AiPanel';
 import { downloadBlob } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Label, Textarea } from '@/components/ui/fields';
-import { Alert } from '@/components/ui/primitives';
 import {
   DIAGRAM_TEMPLATES,
   diagramKind,
@@ -52,7 +53,7 @@ export default function DiagramTool() {
     <div className="space-y-4">
       <div className="flex flex-wrap gap-1.5">
         {DIAGRAM_TEMPLATES.map((t) => (
-          <Button key={t.id} variant="outline" size="sm" onClick={() => setCode(t.code)}>
+          <Button type="button" key={t.id} variant="outline" size="sm" onClick={() => setCode(t.code)}>
             {t.label}
           </Button>
         ))}
@@ -74,6 +75,7 @@ export default function DiagramTool() {
             <p className="text-sm font-medium">Preview {rendering ? '(rendering...)' : ''}</p>
             <div className="flex gap-1.5">
               <Button
+                type="button"
                 variant="outline"
                 size="sm"
                 disabled={!svg}
@@ -82,6 +84,7 @@ export default function DiagramTool() {
                 SVG
               </Button>
               <Button
+                type="button"
                 variant="outline"
                 size="sm"
                 disabled={!svg}

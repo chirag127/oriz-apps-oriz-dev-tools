@@ -1,12 +1,12 @@
 'use client';
 
-import { type AiSettingsStore, createAiSettingsStore, createSettingsClient } from '@chirag127/ai-settings';
-import type { AiClient } from '@chirag127/oz-ai';
+import { type AiSettingsStore, createAiSettingsStore, createSettingsClient } from '@chirag127/oriz-ai-settings';
+import type { AiClient } from '@chirag127/oriz-ai';
 
 let cachedStore: AiSettingsStore | null = null;
 let cachedClient: (AiClient & { dispose(): void }) | null = null;
 
-/** Shared browser singleton for @chirag127/ai-settings store, synced with localStorage. */
+/** Shared browser singleton for @chirag127/oriz-ai-settings store, synced with localStorage. */
 export function getAiSettingsStore(): AiSettingsStore {
   if (!cachedStore) {
     cachedStore = createAiSettingsStore();
@@ -14,7 +14,7 @@ export function getAiSettingsStore(): AiSettingsStore {
   return cachedStore;
 }
 
-/** Shared browser singleton for @chirag127/oz-ai client backed by the settings store. */
+/** Shared browser singleton for @chirag127/oriz-ai client backed by the settings store. */
 export function getAiClient(): AiClient {
   if (!cachedClient) {
     cachedClient = createSettingsClient(getAiSettingsStore());

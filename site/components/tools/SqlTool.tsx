@@ -1,11 +1,13 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useState } from 'react';
 import { AiPanel } from '@/components/tools/AiPanel';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Label, Textarea } from '@/components/ui/fields';
-import { Alert, NativeSelect } from '@/components/ui/primitives';
 import { formatSql, minifySql, SQL_DIALECTS, type SqlDialect } from '@/lib/tools/sql';
 
 const SAMPLE = `select u.id, u.name, count(o.id) as orders from users u left join orders o on o.user_id = u.id where u.active = true and o.created_at > now() - interval '30 days' group by u.id, u.name having count(o.id) > 2 order by orders desc limit 10;`;
@@ -39,8 +41,11 @@ export default function SqlTool() {
             ))}
           </NativeSelect>
         </div>
-        <Button onClick={() => void runFormat()}>Format SQL</Button>
+        <Button type="button" onClick={() => void runFormat()}>
+          Format SQL
+        </Button>
         <Button
+          type="button"
           variant="outline"
           onClick={() => {
             setError('');

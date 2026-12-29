@@ -1,11 +1,15 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Input, Label, Textarea } from '@/components/ui/fields';
-import { Alert, Badge, NativeSelect } from '@/components/ui/primitives';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   bytesToBase64,
   bytesToHex,
@@ -80,7 +84,9 @@ export default function UuidTool() {
             />
             Uppercase
           </label>
-          <Button onClick={() => setUuids(newUuids(count))}>Generate UUIDs</Button>
+          <Button type="button" onClick={() => setUuids(newUuids(count))}>
+            Generate UUIDs
+          </Button>
           <CopyButton value={uuidText} label="Copy all" size="default" />
         </div>
         <Textarea
@@ -124,7 +130,9 @@ export default function UuidTool() {
               {label}
             </label>
           ))}
-          <Button onClick={makePassword}>Generate password</Button>
+          <Button type="button" onClick={makePassword}>
+            Generate password
+          </Button>
         </div>
         {pwError && <Alert variant="destructive">{pwError}</Alert>}
         <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 p-3">
@@ -166,7 +174,9 @@ export default function UuidTool() {
               <option value="base64url">Base64URL</option>
             </NativeSelect>
           </div>
-          <Button onClick={makeSecret}>Generate secret</Button>
+          <Button type="button" onClick={makeSecret}>
+            Generate secret
+          </Button>
         </div>
         <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/40 p-3">
           <p className="min-w-0 break-all font-mono text-xs">{secret || 'Click Generate secret'}</p>

@@ -1,10 +1,10 @@
-@import "@chirag127/oriz-design/globals.css";
-@import "@chirag127/oriz-shell/shell.css";
+@import "@chirag127/oriz-theme/globals.css";
+@import "@chirag127/oriz-theme/shell.css";
+@import "@chirag127/oriz-react/sources.css";
 /* Shell and AI settings components from oriz-kit ship as built JS; let Tailwind scan them. */
-@source "../node_modules/@chirag127/layout/dist";
-@source "../node_modules/@chirag127/ai-settings/dist";
-@source "../node_modules/@chirag127/consent/dist";
-@source "../node_modules/@chirag127/ads/dist";
+@source "../node_modules/@chirag127/oriz-layout/dist";
+@source "../node_modules/@chirag127/oriz-ai-settings/dist";
+@source "../node_modules/@chirag127/oriz-ads/dist";
 
 @theme inline {
   --color-sidebar: var(--sidebar);

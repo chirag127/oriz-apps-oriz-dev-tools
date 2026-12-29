@@ -10,10 +10,10 @@ import {
   lineColFromPos,
   minifyJson,
   parseJson,
-  repairJson,
   sortKeys,
   splitCsvLine,
 } from '@/lib/tools/json';
+import { repairJson } from '@/lib/tools/json-repair';
 import { jsonToTypeScript } from '@/lib/tools/json-to-ts';
 
 describe('JSON core', () => {

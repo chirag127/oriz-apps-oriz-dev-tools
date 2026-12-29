@@ -1,11 +1,14 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CopyButton, downloadText } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Label, Textarea } from '@/components/ui/fields';
-import { Alert, Badge, NativeSelect } from '@/components/ui/primitives';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   byteLength,
   csvToJson,
@@ -16,9 +19,9 @@ import {
   jsonToCsv,
   minifyJson,
   parseJson,
-  repairJson,
   sortKeys,
 } from '@/lib/tools/json';
+import type { repairJson as RepairJson } from '@/lib/tools/json-repair';
 
 const SAMPLE_JSON = `{
   "service": "oriz-dev-tools",
@@ -37,6 +40,26 @@ export default function JsonTool() {
   const [output, setOutput] = useState('');
   const [notice, setNotice] = useState('');
   const [actionError, setActionError] = useState('');
+  const revision = useRef(0);
+
+  useEffect(
+    () => () => {
+      revision.current += 1;
+    },
+    [],
+  );
+
+  const updateInput = (value: string) => {
+    revision.current += 1;
+    setInput(value);
+  };
+
+  const beginAction = () => {
+    revision.current += 1;
+    setActionError('');
+    setNotice('');
+    return revision.current;
+  };
 
   const parsed = useMemo(() => parseJson(input), [input]);
   const stats = useMemo(
@@ -48,8 +71,7 @@ export default function JsonTool() {
   const indentVal = indent === '\t' ? '\t' : Number(indent);
 
   const runFormat = () => {
-    setActionError('');
-    setNotice('');
+    beginAction();
     if (!parsed.ok) {
       setActionError(parsed.error ?? 'Invalid JSON');
       return;
@@ -61,8 +83,7 @@ export default function JsonTool() {
   };
 
   const runMinify = () => {
-    setActionError('');
-    setNotice('');
+    beginAction();
     if (!parsed.ok) {
       setActionError(parsed.error ?? 'Invalid JSON');
       return;
@@ -72,9 +93,19 @@ export default function JsonTool() {
     setNotice('Minified JSON.');
   };
 
-  const runRepair = () => {
-    setActionError('');
-    setNotice('');
+  const runRepair = async () => {
+    const request = beginAction();
+    let repairJson: typeof RepairJson;
+    try {
+      // Keep jsonrepair out of the initial bundle; it is only needed on this action.
+      ({ repairJson } = await import('@/lib/tools/json-repair'));
+    } catch {
+      if (request === revision.current) {
+        setActionError('Could not load JSON repair. Check your connection and try Repair JSON again.');
+      }
+      return;
+    }
+    if (request !== revision.current) return;
     const res = repairJson(input, indent === '\t' ? 2 : Number(indent));
     if (!res.ok) {
       setActionError(res.error);
@@ -86,8 +117,7 @@ export default function JsonTool() {
   };
 
   const runSort = (desc = false) => {
-    setActionError('');
-    setNotice('');
+    beginAction();
     if (!parsed.ok) {
       setActionError(parsed.error ?? 'Invalid JSON');
       return;
@@ -99,8 +129,7 @@ export default function JsonTool() {
   };
 
   const runSchema = () => {
-    setActionError('');
-    setNotice('');
+    beginAction();
     if (!parsed.ok) {
       setActionError(parsed.error ?? 'Invalid JSON');
       return;
@@ -111,8 +140,7 @@ export default function JsonTool() {
   };
 
   const runJsonToCsv = () => {
-    setActionError('');
-    setNotice('');
+    beginAction();
     if (!parsed.ok) {
       setActionError(parsed.error ?? 'Invalid JSON');
       return;
@@ -127,8 +155,7 @@ export default function JsonTool() {
   };
 
   const runCsvToJson = () => {
-    setActionError('');
-    setNotice('');
+    beginAction();
     try {
       const rows = csvToJson(input);
       const out = formatJson(rows, 2);
@@ -142,23 +169,25 @@ export default function JsonTool() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={runFormat}>Format</Button>
-        <Button variant="outline" onClick={runMinify}>
+        <Button type="button" onClick={runFormat}>
+          Format
+        </Button>
+        <Button type="button" variant="outline" onClick={runMinify}>
           Minify
         </Button>
-        <Button variant="outline" onClick={runRepair}>
+        <Button type="button" variant="outline" onClick={runRepair}>
           Repair JSON
         </Button>
-        <Button variant="outline" onClick={() => runSort(false)}>
+        <Button type="button" variant="outline" onClick={() => runSort(false)}>
           Sort keys A-Z
         </Button>
-        <Button variant="outline" onClick={runSchema}>
+        <Button type="button" variant="outline" onClick={runSchema}>
           Infer Schema
         </Button>
-        <Button variant="outline" onClick={runJsonToCsv}>
+        <Button type="button" variant="outline" onClick={runJsonToCsv}>
           JSON → CSV
         </Button>
-        <Button variant="outline" onClick={runCsvToJson}>
+        <Button type="button" variant="outline" onClick={runCsvToJson}>
           CSV → JSON
         </Button>
         <div className="ml-auto flex items-center gap-2">
@@ -169,7 +198,10 @@ export default function JsonTool() {
             id="json-indent"
             size="sm"
             value={indent}
-            onChange={(e) => setIndent(e.target.value as '2' | '4' | '\t')}
+            onChange={(e) => {
+              revision.current += 1;
+              setIndent(e.target.value as '2' | '4' | '\t');
+            }}
           >
             <option value="2">2 spaces</option>
             <option value="4">4 spaces</option>
@@ -218,10 +250,10 @@ export default function JsonTool() {
               <div className="flex items-center justify-between">
                 <Label htmlFor="json-input">Input JSON (or CSV)</Label>
                 <div className="flex gap-1.5">
-                  <Button variant="ghost" size="sm" onClick={() => setInput(SAMPLE_JSON)}>
+                  <Button type="button" variant="ghost" size="sm" onClick={() => updateInput(SAMPLE_JSON)}>
                     Sample
                   </Button>
-                  <Button variant="ghost" size="sm" onClick={() => setInput('')}>
+                  <Button type="button" variant="ghost" size="sm" onClick={() => updateInput('')}>
                     Clear
                   </Button>
                 </div>
@@ -229,7 +261,7 @@ export default function JsonTool() {
               <Textarea
                 id="json-input"
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => updateInput(e.target.value)}
                 rows={14}
                 spellCheck={false}
                 placeholder='{"key": "value"}'
@@ -242,6 +274,7 @@ export default function JsonTool() {
                 <div className="flex gap-1.5">
                   <CopyButton value={output} />
                   <Button
+                    type="button"
                     variant="outline"
                     size="sm"
                     disabled={!output}

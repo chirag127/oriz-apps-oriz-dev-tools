@@ -1,10 +1,14 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useEffect, useState } from 'react';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Input, Label, Textarea } from '@/components/ui/fields';
-import { Alert, Badge, NativeSelect } from '@/components/ui/primitives';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   type DigestEncoding,
   HASH_ALGOS,

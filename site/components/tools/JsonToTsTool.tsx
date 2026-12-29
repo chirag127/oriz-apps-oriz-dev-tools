@@ -1,10 +1,12 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
 import { CopyButton, downloadText } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Input, Label, Textarea } from '@/components/ui/fields';
-import { Alert } from '@/components/ui/primitives';
 import { jsonToTypeScript } from '@/lib/tools/json-to-ts';
 
 const SAMPLE = `{
@@ -80,7 +82,7 @@ export default function JsonToTsTool() {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label htmlFor="ts-json-in">JSON input</Label>
-            <Button variant="ghost" size="sm" onClick={() => setInput(SAMPLE)}>
+            <Button type="button" variant="ghost" size="sm" onClick={() => setInput(SAMPLE)}>
               Sample
             </Button>
           </div>
@@ -99,6 +101,7 @@ export default function JsonToTsTool() {
             <div className="flex gap-1.5">
               <CopyButton value={result.code} />
               <Button
+                type="button"
                 variant="outline"
                 size="sm"
                 disabled={!result.code}

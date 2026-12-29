@@ -1,11 +1,12 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 import { useMemo, useState } from 'react';
 import { AiPanel } from '@/components/tools/AiPanel';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Input, Label } from '@/components/ui/fields';
-import { Alert } from '@/components/ui/primitives';
 import { CRON_PRESETS, explainCron } from '@/lib/tools/cron';
 
 const FIELD_LABELS = [
@@ -66,7 +67,7 @@ export default function CronTool() {
 
       <div className="flex flex-wrap gap-1.5">
         {CRON_PRESETS.map((p) => (
-          <Button key={p.expr} variant="outline" size="sm" onClick={() => setExpr(p.expr)}>
+          <Button type="button" key={p.expr} variant="outline" size="sm" onClick={() => setExpr(p.expr)}>
             {p.label}
           </Button>
         ))}

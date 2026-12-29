@@ -1,8 +1,8 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
 import { CheckIcon, CopyIcon } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
 
 export function CopyButton({
   value,
@@ -27,7 +27,7 @@ export function CopyButton({
   };
 
   return (
-    <Button variant="outline" size={size} onClick={() => void handleCopy()} disabled={!value}>
+    <Button type="button" variant="outline" size={size} onClick={() => void handleCopy()} disabled={!value}>
       {copied ? (
         <CheckIcon className="size-3.5" aria-hidden="true" />
       ) : (

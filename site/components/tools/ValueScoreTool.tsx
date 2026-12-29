@@ -1,11 +1,13 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { DownloadIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CopyButton, downloadText } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Label, Textarea } from '@/components/ui/fields';
-import { Alert, Badge } from '@/components/ui/primitives';
 import { parseRatiosCsv, SAMPLE_RATIOS_CSV, scoredToCsv, scoreStocks } from '@/lib/tools/value-score';
 
 type Mode = 'primary' | 'alt';
@@ -46,10 +48,11 @@ export default function ValueScoreTool() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" onClick={() => setInput(SAMPLE_RATIOS_CSV)}>
+        <Button type="button" variant="outline" size="sm" onClick={() => setInput(SAMPLE_RATIOS_CSV)}>
           Load sample
         </Button>
         <Button
+          type="button"
           variant="outline"
           size="sm"
           onClick={() => setInput('ticker,pe,pb,sales,market_cap,dividend_yield\n')}
@@ -80,6 +83,7 @@ export default function ValueScoreTool() {
         <div className="ml-auto flex gap-2">
           <CopyButton value={scored.length > 0 ? csv : ''} label="Copy CSV" />
           <Button
+            type="button"
             variant="outline"
             size="sm"
             disabled={scored.length === 0}

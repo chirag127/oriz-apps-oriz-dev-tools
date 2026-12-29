@@ -1,10 +1,13 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Input, Label, Textarea } from '@/components/ui/fields';
-import { Alert, NativeSelect } from '@/components/ui/primitives';
 import {
   base64ToText,
   bytesToBase64,
@@ -69,6 +72,7 @@ export default function Base64Tool() {
 
         <div className="flex gap-1.5">
           <Button
+            type="button"
             variant={direction === 'encode' ? 'default' : 'outline'}
             onClick={() => {
               setFileOut('');
@@ -78,6 +82,7 @@ export default function Base64Tool() {
             Encode
           </Button>
           <Button
+            type="button"
             variant={direction === 'decode' ? 'default' : 'outline'}
             onClick={() => {
               setFileOut('');

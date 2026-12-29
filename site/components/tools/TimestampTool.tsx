@@ -1,10 +1,11 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 import { useEffect, useMemo, useState } from 'react';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Input, Label } from '@/components/ui/fields';
-import { Alert } from '@/components/ui/primitives';
 import { parseTimestamp } from '@/lib/tools/net-time';
 
 export default function TimestampTool() {
@@ -32,7 +33,9 @@ export default function TimestampTool() {
             spellCheck={false}
           />
         </div>
-        <Button onClick={() => setInput(String(Math.floor(Date.now() / 1000)))}>Now</Button>
+        <Button type="button" onClick={() => setInput(String(Math.floor(Date.now() / 1000)))}>
+          Now
+        </Button>
       </div>
 
       {now !== null && (

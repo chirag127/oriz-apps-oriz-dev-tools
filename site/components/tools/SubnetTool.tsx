@@ -1,9 +1,11 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 import { useMemo, useState } from 'react';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Input, Label } from '@/components/ui/fields';
-import { Alert, Badge } from '@/components/ui/primitives';
 import { calculateSubnet, splitSubnet } from '@/lib/tools/net-time';
 
 export default function SubnetTool() {

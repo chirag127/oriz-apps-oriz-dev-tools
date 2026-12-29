@@ -1,4 +1,4 @@
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+import type { NavGroup, SiteNav } from '@chirag127/oriz-layout';
 import type { ReactNode } from 'react';
 import { DEV_TOOL_GROUPS, DEV_TOOLS, toolHref } from '@/lib/tools/registry';
 import { DevToolsShell } from './DevToolsShell';

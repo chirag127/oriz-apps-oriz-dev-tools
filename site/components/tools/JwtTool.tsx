@@ -1,10 +1,13 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Input, Label, Textarea } from '@/components/ui/fields';
-import { Alert, Badge } from '@/components/ui/primitives';
 import { decodeJwt, textToBase64, verifyJwtHmac } from '@/lib/tools/crypto';
 
 // Demo HS256 token, built from its parts so no token literal sits in the source.
@@ -36,10 +39,11 @@ export default function JwtTool() {
         <div className="flex items-center justify-between">
           <Label htmlFor="jwt-input">JWT token</Label>
           <div className="flex gap-1.5">
-            <Button variant="ghost" size="sm" onClick={() => setToken(SAMPLE_JWT)}>
+            <Button type="button" variant="ghost" size="sm" onClick={() => setToken(SAMPLE_JWT)}>
               Sample
             </Button>
             <Button
+              type="button"
               variant="ghost"
               size="sm"
               onClick={() => {
@@ -126,7 +130,7 @@ export default function JwtTool() {
                 placeholder="Enter HMAC secret (stays on device)"
                 className="max-w-md font-mono"
               />
-              <Button variant="outline" onClick={() => void handleVerify()} disabled={!secret}>
+              <Button type="button" variant="outline" onClick={() => void handleVerify()} disabled={!secret}>
                 Verify signature
               </Button>
             </div>

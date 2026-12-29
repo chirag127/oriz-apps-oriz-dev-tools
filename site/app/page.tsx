@@ -1,4 +1,4 @@
-import { JsonLd } from '@chirag127/seo';
+import { JsonLd } from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 import { ToolDirectory } from '@/components/tools/ToolDirectory';
 import { absoluteUrl, buildPageMetadata, SITE } from '@/lib/site';

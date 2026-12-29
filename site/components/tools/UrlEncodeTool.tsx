@@ -1,11 +1,12 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
 import { CopyButton } from '@/components/tools/ToolActions';
-import { Button } from '@/components/ui/button';
-import { Label, Textarea } from '@/components/ui/fields';
-import { Alert } from '@/components/ui/primitives';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { htmlDecode, htmlEncode, urlDecode, urlEncode } from '@/lib/tools/crypto';
 
 const SAMPLE_URL = 'https://oriz.in/dev-tools/url-encode/?q=hello+world&tag=a%26b&lang=en-IN';
@@ -46,10 +47,18 @@ export default function UrlEncodeTool() {
 
       <TabsContent value="url" className="space-y-4">
         <div className="flex gap-2">
-          <Button variant={urlDir === 'encode' ? 'default' : 'outline'} onClick={() => setUrlDir('encode')}>
+          <Button
+            type="button"
+            variant={urlDir === 'encode' ? 'default' : 'outline'}
+            onClick={() => setUrlDir('encode')}
+          >
             Encode
           </Button>
-          <Button variant={urlDir === 'decode' ? 'default' : 'outline'} onClick={() => setUrlDir('decode')}>
+          <Button
+            type="button"
+            variant={urlDir === 'decode' ? 'default' : 'outline'}
+            onClick={() => setUrlDir('decode')}
+          >
             Decode
           </Button>
         </div>
@@ -101,10 +110,18 @@ export default function UrlEncodeTool() {
 
       <TabsContent value="html" className="space-y-4">
         <div className="flex gap-2">
-          <Button variant={htmlDir === 'encode' ? 'default' : 'outline'} onClick={() => setHtmlDir('encode')}>
+          <Button
+            type="button"
+            variant={htmlDir === 'encode' ? 'default' : 'outline'}
+            onClick={() => setHtmlDir('encode')}
+          >
             Escape HTML
           </Button>
-          <Button variant={htmlDir === 'decode' ? 'default' : 'outline'} onClick={() => setHtmlDir('decode')}>
+          <Button
+            type="button"
+            variant={htmlDir === 'decode' ? 'default' : 'outline'}
+            onClick={() => setHtmlDir('decode')}
+          >
             Unescape HTML
           </Button>
         </div>

@@ -1,10 +1,10 @@
-import { AdSlot } from '@chirag127/ads';
-import { JsonLd } from '@chirag127/seo';
+import { AdSlot } from '@chirag127/oriz-ads';
+import { JsonLd } from '@chirag127/oriz-seo';
+import { Badge } from '@chirag127/oriz-ui/badge';
 import { ArrowRightIcon, ChevronRightIcon, ShieldCheckIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Badge } from '@/components/ui/primitives';
 import { buildPageMetadata, buildToolJsonLd, type Crumb } from '@/lib/site';
 import { type DevToolSlug, getDevTool, getRelatedTools, toolHref } from '@/lib/tools/registry';
 

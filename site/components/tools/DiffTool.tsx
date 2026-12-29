@@ -1,9 +1,11 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Label } from '@chirag127/oriz-ui/label';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@chirag127/oriz-ui/tabs';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useMemo, useState } from 'react';
-import { Label, Textarea } from '@/components/ui/fields';
-import { Alert, Badge } from '@/components/ui/primitives';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { diffJson, lineDiff, summarizeJsonDiff } from '@/lib/tools/diff';
 import { parseJson } from '@/lib/tools/json';
 

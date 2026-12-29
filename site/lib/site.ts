@@ -9,7 +9,7 @@ import {
   type JsonLdObject,
   type SiteConfig,
   webApplicationJsonLd,
-} from '@chirag127/seo';
+} from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 
 export const BASE_PATH = '/dev-tools';

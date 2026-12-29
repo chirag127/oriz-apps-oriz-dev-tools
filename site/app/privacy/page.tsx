@@ -33,7 +33,7 @@ export default function PrivacyPage() {
         <h2 className="text-xl font-semibold">2. Optional client-side AI assist</h2>
         <p className="text-sm text-muted-foreground">
           Four tools (Regex, Cron, SQL and Mermaid) include an optional AI assist button powered by{' '}
-          <code>@chirag127/oz-ai</code>. Nothing is sent until you click the button and accept the
+          <code>@chirag127/oriz-ai</code>. Nothing is sent until you click the button and accept the
           once-per-device AI consent notice. You can reorder providers, switch to on-device models, or
           configure your own API keys in{' '}
           <a className="underline hover:text-foreground" href="https://oriz.in/settings/">
@@ -46,8 +46,9 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">3. Analytics and browser storage</h2>
         <p className="text-sm text-muted-foreground">
-          Your theme preference, consent choice and AI settings are saved in your browser localStorage.
-          Optional analytics scripts load only after you accept via the consent banner.
+          Your theme preference, AI consent choice and AI settings are saved in your browser localStorage.
+          Analytics and advertising are inactive in this version. No analytics or advertising consent banner
+          is shown.
         </p>
       </section>
 

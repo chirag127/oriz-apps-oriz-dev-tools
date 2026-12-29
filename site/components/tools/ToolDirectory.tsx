@@ -1,10 +1,10 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Input } from '@chirag127/oriz-ui/input';
 import { ArrowRightIcon, SearchIcon } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Input } from '@/components/ui/fields';
-import { Badge } from '@/components/ui/primitives';
 import { DEV_TOOL_GROUPS, DEV_TOOLS, toolHref } from '@/lib/tools/registry';
 
 export function ToolDirectory() {
