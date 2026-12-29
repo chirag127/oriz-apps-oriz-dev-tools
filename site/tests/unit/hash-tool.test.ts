@@ -193,7 +193,11 @@ async function showHmac(): Promise<HTMLElement> {
     (button) => button.textContent === 'HMAC Signature',
   );
   if (!tab) throw new Error('Missing HMAC tab');
-  await act(async () => tab.click());
+  await act(async () => {
+    tab.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+    tab.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button: 0 }));
+    tab.click();
+  });
   const panel = container.querySelector('#hmac-msg')?.closest<HTMLElement>('[role="tabpanel"]');
   if (!panel) throw new Error('Missing HMAC panel');
   return panel;
