@@ -25,7 +25,7 @@
   "dependencies": {
     "@base-ui/react": "1.9.0",
     "@chirag127/oriz-ai-settings": "file:./vendor/chirag127-oriz-ai-settings-0.3.0.tgz",
-    "@chirag127/oriz-ai": "file:./vendor/chirag127-oriz-ai-4.1.0.tgz",
+    "@chirag127/oriz-ai": "file:./vendor/chirag127-oriz-ai-4.1.0-privacy-loopback-v2.tgz",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cronstrue": "3.67.0",
@@ -48,7 +48,7 @@
     "@chirag127/oriz-theme": "file:./vendor/chirag127-oriz-theme-0.1.0.tgz",
     "@chirag127/oriz-react": "file:./vendor/chirag127-oriz-react-0.1.0.tgz",
     "@chirag127/oriz-core": "file:./vendor/chirag127-oriz-core-0.1.0.tgz",
-    "@chirag127/oriz-browser": "file:./vendor/chirag127-oriz-browser-0.1.0.tgz",
+    "@chirag127/oriz-browser": "file:./vendor/chirag127-oriz-browser-0.1.0-light-default.tgz",
     "@chirag127/oriz-search": "file:./vendor/chirag127-oriz-search-0.1.0.tgz",
     "@chirag127/oriz-ui": "file:./vendor/chirag127-oriz-ui-0.1.0.tgz"
   },

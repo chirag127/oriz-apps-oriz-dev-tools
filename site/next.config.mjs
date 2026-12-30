@@ -7,7 +7,7 @@ const nextConfig = {
     unoptimized: true,
   },
   experimental: {
-    optimizePackageImports: ['@base-ui/react', 'radix-ui', 'lucide-react'],
+    optimizePackageImports: ['@base-ui/react', '@chirag127/oriz-ui', 'radix-ui', 'lucide-react'],
   },
 };
 
